@@ -1,0 +1,34 @@
+Left Side:
+
+
+// Path
+
+// Path
+
+chassis.pid_drive_set(25.976, DRIVE_SPEED);
+chassis.pid_turn_set(241.821, TURN_SPEED);
+chassis.pid_turn_set(-15.556, DRIVE_SPEED);
+
+chassis.pid_turn_set(236.713, TURN_SPEED);
+chassis.pid_drive_set(53.014, DRIVE_SPEED);
+chassis.pid_turn_set(196.821, TURN_SPEED);
+chassis.pid_drive_set(4.325, DRIVE_SPEED);
+chassis.pid_turn_set(196.821, TURN_SPEED);
+chassis.pid_turn_set(-20.283, DRIVE_SPEED);
+chassis.pid_turn_set(16.821, TURN_SPEED);
+chassis.pid_drive_set(6.952, DRIVE_SPEED);
+chassis.pid_turn_set(106.821, TURN_SPEED);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
