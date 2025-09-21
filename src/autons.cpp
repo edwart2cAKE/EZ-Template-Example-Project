@@ -55,8 +55,14 @@ void default_constants() {
 
 void left_side() {
   // get first 5 balls
-  first_stage_intake.move(127);
-  chassis.pid_drive_set(25.976, DRIVE_SPEED);
+  // get first 5 balls
+  set_intake(127);
+  chassis.pid_drive_set(25.976+3, DRIVE_SPEED);
+  chassis.pid_wait_until(17);
+  chassis.pid_speed_max_set(50);
+  set_intake(70);
+  chassis.pid_wait();
+  chassis.pid_drive_set(-3,DRIVE_SPEED);
   chassis.pid_wait();
 
   // score in middle goal
@@ -69,9 +75,9 @@ void left_side() {
   indexer.move(127);
 
   // go to loader
-  chassis.pid_turn_set(236.713, TURN_SPEED);
+  chassis.pid_turn_set(242.713, TURN_SPEED);
   chassis.pid_wait();
-  chassis.pid_drive_set(53.014, DRIVE_SPEED);
+  chassis.pid_drive_set(5.014, DRIVE_SPEED);
   chassis.pid_wait();
   chassis.pid_turn_set(196.821, TURN_SPEED);
   chassis.pid_wait();
@@ -85,7 +91,7 @@ void left_side() {
   loader.set_value(0);
 
   // move to middle goal
-  chassis.pid_turn_set(-20.283, DRIVE_SPEED);
+  chassis.pid_drive_set(-20.283, DRIVE_SPEED);
   chassis.pid_wait();
   chassis.pid_turn_set(16.821, TURN_SPEED);
   chassis.pid_wait();
@@ -145,7 +151,8 @@ void right_side() {
 }
 
 void park_skills() {
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  set_intake(-127);
+  chassis.pid_drive_set(24_in, DRIVE_SPEED, true);
   chassis.pid_wait();
 }
 

@@ -1,6 +1,7 @@
 #include "main.h"
 
 #include "autons.hpp"
+#include "pros/misc.h"
 #include "pros/rtos.hpp"
 
 
@@ -62,10 +63,10 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"Left Side\n\nGet balls from the left side", left_side},
-      {"Right Side", right_side},
-      {"Drive\n\nDrive forward and come back", drive_example},
-      {"Turn\n\nTurn 3 times.", turn_example},
+      {"Left Side\n\nScore on the left side", left_side},
+      {"Right Side\n\nScore on the the right side", right_side},
+      {"Park Skills\n\nDrive -12 inches", park_skills},
+      {"Skills\n\nDo comples stuff to score points", turn_example},
 
   });
 
@@ -128,9 +129,7 @@ void autonomous() {
   to be consistent
   */
 
- right_side();
-  
-  //ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
+  ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
 
 /**
@@ -255,6 +254,13 @@ void opcontrol() {
     // Put more user control code here!
     // . . .
     intake_control();
+
+    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+      static bool loaded = false;
+      loaded = !loaded;
+      loader.set_value(loaded);
+    }
+
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }
